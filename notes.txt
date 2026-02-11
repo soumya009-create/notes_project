@@ -1,0 +1,3 @@
+app.use(express.static("./public))
+direct access
+user can acess any file available in public folder
