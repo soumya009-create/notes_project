@@ -14,7 +14,7 @@ function App() {
     function update(id,newtitle,newdes) {
       
     
-      axios.patch(`http://localhost:3000/notes/${id}`, {
+      axios.patch(`https://notes-project-q2d1.onrender.com/notes/${id}`, {
         title:newtitle,
         description:newdes
       }).then(() => {
@@ -38,14 +38,14 @@ function App() {
     //   fetch()
     // }
     function  ondelete(id){
-         axios.delete(`http://localhost:3000/notes/${id}`).then(()=>{
+         axios.delete(`https://notes-project-q2d1.onrender.com/notes/${id}`).then(()=>{
           console.log("one note deleted")
           toast.error("Note Deleted Successfully")
           fetch()
          })
     }
     function get(){
-       axios.post("http://localhost:3000/notes",{title:title,description:description}).then((res)=>{
+       axios.post("https://notes-project-q2d1.onrender.com/notes",{title:title,description:description}).then((res)=>{
         console.log(" a note created")
         fetch()
        })
@@ -61,7 +61,7 @@ function App() {
     }
     
     function fetch(){
-      axios.get("http://localhost:3000/notes").then((res)=>{
+      axios.get("https://notes-project-q2d1.onrender.com/notes").then((res)=>{
         console.log(res.data)  // <-- ADD THIS
         setnote(res.data.note)
       })
